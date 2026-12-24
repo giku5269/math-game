@@ -1,0 +1,31 @@
+{
+  "1": [
+    {
+      "genKey": "ext_s1_1",
+      "label": "外部擴充：三角形內角",
+      "tag": "外部題庫",
+      "isEliteQ": false,
+      "text": "一個三角形的兩個角分別是 50° 和 60°，請問第三個角是幾度？",
+      "choices": [
+        {
+          "text": "70°",
+          "isCorrect": true
+        },
+        {
+          "text": "60°",
+          "isCorrect": false
+        },
+        {
+          "text": "80°",
+          "isCorrect": false
+        },
+        {
+          "text": "90°",
+          "isCorrect": false
+        }
+      ],
+      "hint": "三角形三個內角加起來一定是 180°。",
+      "explain": "180° - 50° - 60° = 70°。"
+    }
+  ]
+}
