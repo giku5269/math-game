@@ -1,9 +1,11 @@
-# 數學魔法師的奇幻冒險王國（國小四年級數學 RPG）
+# 數學魔法師的奇幻冒險王國（v3）
 
 支援手機、平板（iPad 加入主畫面全螢幕）、電腦瀏覽器的數學冒險遊戲。
 
-## GitHub Pages 上線步驟
-1. 將這個資料夾內所有檔案（`index.html`、`manifest.json`、`assets/`、`README.md`）上傳到 `giku5269/math-game` 的 `main` 分支根目錄。
-2. 進入 GitHub 倉庫 **Settings → Pages**。
-3. **Source** 選 `Deploy from a branch`，Branch 選 `main` / `/ (root)`，按 **Save**。
-4. 等待約 1 分鐘即可從 `https://giku5269.github.io/math-game/` 遊玩。
+## v3 更新重點
+- **新增「神殿召喚獸」全關卡被動加成**：每通關收服 1 隻神殿召喚獸，每題答對額外 **+2 金幣**（上限 **+10**）、速算會心時間 **+1 秒**（上限 **+5 秒**）。
+- **修正角色染色問題**：移除戰鬥場景的 `hue-rotate` 濾鏡，保持勇者與寵物原本色彩。
+- **介面顯示強化**：在「商店與夥伴」頁面及過關結算視窗同步顯示目前召喚獸被動加成。
+
+## 上傳方式
+解壓縮後，保留 GitHub 倉庫原本的 `assets/` 資料夾，將 `index.html`、`manifest.json`、`README.md` 拖進 `giku5269/math-game` 根目錄覆蓋並 Commit 即可。

@@ -2,13 +2,7 @@
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#0e7490">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="數學魔法冒險">
-  <link rel="manifest" href="./manifest.json">
-  <link rel="apple-touch-icon" href="./assets/icon-192.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <meta name="artifact-type" content="tool">
   <meta name="design-style" content="sticker">
   <title>數學魔法師的奇幻冒險王國</title>
@@ -18,21 +12,21 @@
   <style>
     :root {
       color-scheme: light;
-      /* Cel-Shaded Cyan Temple RPG tokens */
-      --background: #e6f7f9;
+      /* Sticker style core tokens */
+      --background: #fef7ff;
       --surface-container-low: #ffffff;
-      --surface-container: #f0fafa;
-      --surface-container-high: #d7f0f2;
-      --on-surface: #132c33;
-      --on-surface-variant: #3b6069;
-      --outline: #4b7f8c;
-      --outline-variant: #a7d4db;
-      --primary: #0e7490;
+      --surface-container: #f8eef8;
+      --surface-container-high: #f2e8f2;
+      --on-surface: #2e1a28;
+      --on-surface-variant: #604868;
+      --outline: #907898;
+      --outline-variant: #dcc8e0;
+      --primary: #c2207f;
       --on-primary: #ffffff;
-      --primary-container: #67e8f9;
-      --on-primary-container: #083344;
-      --secondary: #0369a1;
-      --tertiary: #0d9488;
+      --primary-container: #f080c0;
+      --on-primary-container: #2e1a28;
+      --secondary: #7c52aa;
+      --tertiary: #0096cc;
       --error: #c53030;
       --on-error: #ffffff;
 
@@ -49,7 +43,7 @@
       --gold-light: #fef08a;
       --mana: #2563eb;
       --mana-light: #93c5fd;
-      --focus: #0e7490;
+      --focus: #c2207f;
 
       /* Fonts */
       --font-headline: 'Noto Sans TC', 'DM Sans', sans-serif;
@@ -74,9 +68,9 @@
       --rounded: 1rem;
       --rounded-lg: 1.5rem;
       --rounded-full: 9999px;
-      --shadow-pink: 0 4px 14px rgb(14 116 144 / 0.22);
-      --shadow-pink-deep: 0 8px 24px rgb(14 116 144 / 0.34);
-      --shadow-grape: 0 4px 14px rgb(3 105 161 / 0.20);
+      --shadow-pink: 0 4px 16px rgb(194 32 127 / 0.18);
+      --shadow-pink-deep: 0 8px 24px rgb(194 32 127 / 0.28);
+      --shadow-grape: 0 4px 16px rgb(124 82 170 / 0.18);
       --shadow-sky: 0 4px 16px rgb(0 150 204 / 0.18);
       --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
       --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
@@ -777,87 +771,6 @@
         scroll-behavior: auto !important;
       }
     }
-
-    /* Cel-Shaded RPG Sprite Polish */
-    .sprite-img {
-      display: block;
-      object-fit: contain;
-      user-select: none;
-      -webkit-user-drag: none;
-      filter: drop-shadow(0 6px 8px rgba(8, 51, 68, 0.38));
-    }
-    @keyframes idleBreath {
-      0%, 100% { transform: translateY(0) scale(1); }
-      50% { transform: translateY(-4px) scale(1.02); }
-    }
-    .idle-float { animation: idleBreath 2.6s ease-in-out infinite; }
-    .idle-float-slow { animation: idleBreath 3.2s ease-in-out infinite; }
-    @keyframes hitFlash {
-      0%, 100% { filter: drop-shadow(0 6px 8px rgba(8, 51, 68, 0.38)); }
-      25%, 75% { filter: brightness(2.4) contrast(1.2) drop-shadow(0 0 14px #f59e0b); }
-    }
-    .anim-hit .sprite-img { animation: hitFlash 320ms ease-in-out; }
-    .float-dmg {
-      position: absolute;
-      font-weight: 900;
-      font-size: 1.35rem;
-      color: #fff;
-      text-shadow: 0 2px 0 #132c33, 0 0 10px rgba(245, 158, 11, 0.9);
-      pointer-events: none;
-      z-index: 12;
-      animation: floatUp 900ms var(--ease-out) forwards;
-    }
-    .float-dmg.crit { color: #fde047; font-size: 1.65rem; }
-    @keyframes floatUp {
-      0% { opacity: 1; transform: translate(-50%, 0) scale(0.8); }
-      20% { transform: translate(-50%, -18px) scale(1.25); }
-      100% { opacity: 0; transform: translate(-50%, -62px) scale(1); }
-    }
-    .battle-stage {
-      background-size: cover;
-      background-position: center;
-      border-color: #0e7490;
-    }
-    .battle-stage::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, rgba(8, 51, 68, 0.08) 0%, rgba(8, 51, 68, 0.28) 100%);
-      pointer-events: none;
-      z-index: 1;
-    }
-    .battle-hud {
-      background: linear-gradient(135deg, #0f2933 0%, #164e63 100%);
-      color: #f0f9ff;
-      border: 2px solid #22d3ee;
-    }
-    .battle-hud .tag-pill {
-      background: rgba(255,255,255,0.14);
-      color: #e0f2fe;
-      border-color: rgba(103,232,249,0.5);
-    }
-    .battle-hud .btn-ghost {
-      background: rgba(255,255,255,0.12);
-      color: #f0f9ff;
-      border-color: rgba(103,232,249,0.5);
-    }
-    .spell-btn {
-      border-radius: 9999px;
-      background: linear-gradient(180deg, #ffffff 0%, #e0f7fa 100%);
-      border-color: #0e7490;
-      box-shadow: 0 3px 0 #0e7490;
-    }
-    .spell-btn:hover:not(:disabled) {
-      background: linear-gradient(180deg, #f0fdfa 0%, #cffafe 100%);
-    }
-    .spell-btn:active:not(:disabled) {
-      transform: translateY(2px);
-      box-shadow: 0 1px 0 #0e7490;
-    }
-    .map-stage-wrap {
-      background: linear-gradient(180deg, #bae6fd 0%, #d9f99d 52%, #86efac 100%);
-      border-color: #0e7490;
-    }
   </style>
 </head>
 <body>
@@ -1246,44 +1159,34 @@
 
     let gameState = JSON.parse(JSON.stringify(DEFAULT_STATE));
 
-    const STORAGE_KEY = `math_wizard_kingdom_v3`;
-
-    function applyLoadedState(saved) {
-      if (!saved || typeof saved !== `object`) return;
-      gameState = Object.assign({}, DEFAULT_STATE, saved);
-      gameState.inventory = Object.assign({}, DEFAULT_STATE.inventory, saved.inventory || {});
-      gameState.equipped = Object.assign({}, DEFAULT_STATE.equipped, saved.equipped || {});
-      gameState.stats = Object.assign({}, DEFAULT_STATE.stats, saved.stats || {});
-      if (!Array.isArray(gameState.clearedStages)) gameState.clearedStages = [];
-      if (!Array.isArray(gameState.summons)) gameState.summons = [];
-      if (!Array.isArray(gameState.dojoMistakes)) gameState.dojoMistakes = [];
-      if (!Array.isArray(gameState.ownedEquips)) gameState.ownedEquips = [];
-    }
-
     async function saveGameState() {
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(gameState)); } catch (e) {}
       try {
         if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
           await window.notebookAppApi.setAppState(gameState);
         }
-      } catch (err) {}
+      } catch (err) {
+        // Silent fallback in preview
+      }
     }
 
     async function loadGameState() {
-      let loaded = null;
       try {
         if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
-          const apiSaved = await window.notebookAppApi.getAppState();
-          if (apiSaved && typeof apiSaved === `object`) loaded = apiSaved;
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            gameState = Object.assign({}, DEFAULT_STATE, saved);
+            gameState.inventory = Object.assign({}, DEFAULT_STATE.inventory, saved.inventory || {});
+            gameState.equipped = Object.assign({}, DEFAULT_STATE.equipped, saved.equipped || {});
+            gameState.stats = Object.assign({}, DEFAULT_STATE.stats, saved.stats || {});
+            if (!Array.isArray(gameState.clearedStages)) gameState.clearedStages = [];
+            if (!Array.isArray(gameState.summons)) gameState.summons = [];
+            if (!Array.isArray(gameState.dojoMistakes)) gameState.dojoMistakes = [];
+            if (!Array.isArray(gameState.ownedEquips)) gameState.ownedEquips = [];
+          }
         }
-      } catch (err) {}
-      if (!loaded) {
-        try {
-          const raw = localStorage.getItem(STORAGE_KEY);
-          if (raw) loaded = JSON.parse(raw);
-        } catch (err) {}
+      } catch (err) {
+        // Keep defaults
       }
-      applyLoadedState(loaded);
     }
 
     /* ============================================================
@@ -2094,9 +1997,6 @@
        5. HIGH-DETAIL SVG ARTISTS (HERO, PETS 3-STAGE, BOSSES 4-FACE, 7 SCENES)
        ============================================================ */
     function renderHeroSvg(size = 86) {
-      if (size >= 70) {
-        return `<img class="sprite-img idle-float" src="./assets/hero.png" alt="勇者法師" style="width:${Math.round(size * 1.45)}px; height:${Math.round(size * 1.45)}px;">`;
-      }
       const hasHat = gameState.equipped.hat === `hat_wise`;
       const hasRobe = gameState.equipped.armor === `robe_hero`;
       const hasStarStaff = gameState.equipped.weapon === `staff_star`;
@@ -2137,15 +2037,6 @@
     function renderPetSvg(petId, exp, size = 68) {
       const evo = getPetStage(exp);
       const id = petId || `dragon`;
-      const petFiles = {
-        dragon: `./assets/dragon_s${evo}.png`,
-        turtle: `./assets/turtle_s${evo}.png`,
-        otter: `./assets/otter_s${evo}.png`
-      };
-      if (petFiles[id]) {
-        const s = evo === 3 ? 1.38 : (evo === 2 ? 1.25 : 1.05);
-        return `<img class="sprite-img idle-float-slow" src="${petFiles[id]}" alt="${id}" style="width:${Math.round(size * s)}px; height:${Math.round(size * s)}px;">`;
-      }
       const mainColor = id === `dragon` ? `#f97316` : (id === `turtle` ? `#22c55e` : `#0ea5e9`);
       const accent = id === `dragon` ? `#fef08a` : (id === `turtle` ? `#bbf7d0` : `#bae6fd`);
       const wings = evo >= 2 ? `<path d="M20 46 Q4 26 22 30 Q14 44 24 52 Z" fill="${accent}" stroke="#2e1a28" stroke-width="2"/>` : ``;
@@ -2166,19 +2057,6 @@
     }
 
     function renderBossSvg(stageId, hp, tauntMode = false, size = 104) {
-      const bossFiles = {
-        1: `./assets/boss_1.png`,
-        2: `./assets/boss_2.png`,
-        3: `./assets/boss_3.png`,
-        4: `./assets/boss_4.png`,
-        5: `./assets/boss_5.png`,
-        6: `./assets/boss_3.png`,
-        7: `./assets/boss_2.png`
-      };
-      if (bossFiles[stageId]) {
-        const extraStyle = hp <= 0 ? `opacity:0.45; filter:grayscale(1) rotate(12deg);` : (tauntMode ? `transform:scale(1.06) rotate(-3deg);` : ``);
-        return `<img class="sprite-img idle-float-slow" src="${bossFiles[stageId]}" alt="神殿守衛" style="width:${Math.round(size * 1.42)}px; height:${Math.round(size * 1.42)}px; ${extraStyle}">`;
-      }
       const palette = [`#65a30d`, `#4f46e5`, `#d97706`, `#0891b2`, `#a21caf`, `#c2410c`, `#be185d`];
       const color = palette[(stageId - 1) % palette.length];
       let eyes = `<circle cx="40" cy="44" r="4" fill="#2e1a28"/><circle cx="60" cy="44" r="4" fill="#2e1a28"/>`;
@@ -2211,19 +2089,12 @@
     }
 
     function renderBattleBgSvg(stageId) {
-      const stageWrap = document.getElementById(`battle-stage`);
       const idx = Math.max(1, Math.min(7, stageId));
-      if (stageWrap) {
-        stageWrap.style.backgroundImage = `url('./assets/bg_1.jpg')`;
-        stageWrap.style.filter = idx === 1 ? `none` : `hue-rotate(${(idx - 1) * 38}deg) saturate(1.08)`;
-      }
-      return ``;
-      if (false) {
       return `<rect width="800" height="280" fill="var(--scene-${idx}-sky)"/>
               <circle cx="130" cy="62" r="28" fill="#ffffff" opacity="0.65"/>
               <circle cx="660" cy="54" r="36" fill="#ffffff" opacity="0.45"/>
               <path d="M0 190 Q200 140 420 185 T800 175 L800 280 L0 280 Z" fill="var(--scene-${idx}-ground)" opacity="0.3"/>
-              <rect x="0" y="218" width="800" height="62" fill="var(--scene-${idx}-ground)" opacity="0.55"/>`; }
+              <rect x="0" y="218" width="800" height="62" fill="var(--scene-${idx}-ground)" opacity="0.55"/>`;
     }
 
     /* ============================================================
@@ -2394,13 +2265,24 @@
     let battle = null;
     let critInterval = null;
 
+
+    function getSummonBonuses() {
+      const count = Array.isArray(gameState.summons) ? gameState.summons.length : 0;
+      return {
+        count,
+        extraCoins: Math.min(10, count * 2), // 每收服 1 隻每題答對 +2 金幣，上限 +10
+        extraSec: Math.min(5, count * 1)     // 每收服 1 隻會心倒數 +1 秒，上限 +5 秒
+      };
+    }
+
     function startStageBattle(stageId, isDojo = false) {
       if (!gameState.starterId) {
         openStarterModal();
         return;
       }
       const stage = STAGES.find(s => s.id === stageId) || STAGES[0];
-      const maxTime = (gameState.difficulty === `elite` ? 12 : 18) + (gameState.equipped.hat === `hat_wise` ? 2 : 0);
+      const summonBonus = getSummonBonuses();
+      const maxTime = (gameState.difficulty === `elite` ? 12 : 18) + (gameState.equipped.hat === `hat_wise` ? 2 : 0) + summonBonus.extraSec;
 
       let dojoQueue = [];
       if (isDojo) {
@@ -2501,22 +2383,6 @@
       if (ce) ce.textContent = gameState.inventory.elim;
       if (cs) cs.textContent = gameState.inventory.shield;
       if (cl) cl.textContent = gameState.inventory.lens;
-    }
-
-
-    function spawnFloatText(targetId, text, cls = ``) {
-      const target = document.getElementById(targetId);
-      const stage = document.getElementById(`battle-stage`);
-      if (!target || !stage) return;
-      const el = document.createElement(`div`);
-      el.className = `float-dmg ${cls}`;
-      el.textContent = text;
-      const tr = target.getBoundingClientRect();
-      const sr = stage.getBoundingClientRect();
-      el.style.left = `${(tr.left - sr.left) + tr.width / 2}px`;
-      el.style.top = `${(tr.top - sr.top) + 18}px`;
-      stage.appendChild(el);
-      setTimeout(() => el.remove(), 920);
     }
 
     function showBubble(who, msg, ms = 2200) {
@@ -2656,7 +2522,8 @@
 
         // Coin & EXP gain
         const staffBonus = gameState.equipped.weapon === `staff_star` ? 4 : 0;
-        const gainCoins = Math.round((12 + staffBonus) * mult);
+        const summonBonus = getSummonBonuses();
+        const gainCoins = Math.round((12 + staffBonus + summonBonus.extraCoins) * mult);
         const gainExp = Math.round(10 * mult);
         const prevStage = getPetStage(gameState.petExp);
         gameState.coins += gainCoins;
@@ -2687,8 +2554,7 @@
           document.getElementById(`hero-actor`)?.classList.remove(`anim-lunge-r`);
           document.getElementById(`boss-actor`)?.classList.remove(`anim-hit`);
         }, 320);
-        spawnParticles(160, 150, 620, 140, isCrit ? `#f59e0b` : `#0e7490`, 28);
-        spawnFloatText(`boss-actor`, isCrit ? `-${dmg} 會心!` : `-${dmg}`, isCrit ? `crit` : ``);
+        spawnParticles(160, 150, 620, 140, isCrit ? `#f59e0b` : `#c2207f`, 28);
 
         // Check Boss Enrage
         if (!battle.isDojo && battle.bossHp > 0 && battle.bossHp <= 3) {
@@ -2886,7 +2752,7 @@
         const st = STAGES.find(s => s.id === stageId);
         if (st && !gameState.summons.includes(st.id)) {
           gameState.summons.push(st.id);
-          summonMsg = `<div class="badge-cleared" style="margin:0 auto;">🌟 成功收服神殿召喚獸：【${st.summonName}】！</div>`;
+          summonMsg = `<div class="badge-cleared" style="margin:0 auto;">🌟 成功收服神殿召喚獸：【${st.summonName}】！（被動加成提升：每題 +2 金幣、會心 +1 秒）</div>`;
         }
       }
       saveGameState();
@@ -3054,6 +2920,7 @@
             <strong style="font-size:1.1rem;">${starter.name}【${getPetStageLabel(gameState.petExp)}】</strong>
             <div style="font-size:0.85rem; color:var(--on-surface-variant);">目前累積：${gameState.petExp} EXP（${nextGoal}）</div>
             <div style="font-size:0.85rem; color:var(--secondary); margin-top:4px;">專屬技：${starter.skillName}</div>
+            <div style="font-size:0.82rem; color:var(--positive); font-weight:800; margin-top:4px;">🌟 神殿召喚獸被動（已收服 ${getSummonBonuses().count}/7）：每題 +${getSummonBonuses().extraCoins} 金幣（上限+10）・會心 +${getSummonBonuses().extraSec} 秒（上限+5秒）</div>
           </div>
         </div>
       `;
@@ -3062,7 +2929,7 @@
         const owned = gameState.summons.includes(st.id);
         return `<div class="item-card">
           <strong>${st.summonName}</strong>
-          <span style="font-size:0.8rem; color:var(--on-surface-variant);">來源：${st.shortName}神殿</span>
+          <span style="font-size:0.8rem; color:var(--on-surface-variant);">來源：${st.shortName}神殿｜被動：每題答對 +2 金幣、會心 +1 秒</span>
           <span class="badge-cleared" style="${owned ? `` : `background:var(--surface-container-high); color:var(--on-surface-variant); border-color:var(--outline-variant);`}">
             ${owned ? `✅ 已收服` : `🔒 尚未解鎖`}
           </span>
