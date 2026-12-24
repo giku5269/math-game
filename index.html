@@ -2008,7 +2008,7 @@
         }
       ],
 
-      /* ---------------- STAGE 7: CHARTS & GRAPHS ---------------- */
+      /* ---------------- STAGE 7: CHARTS & GRAPHS (DYNAMIC) ---------------- */
       7: [
         {
           key: `s7_chart_break`,
@@ -2016,28 +2016,43 @@
           label: `統計圖刻度與省略記號`,
           build(isElite) {
             if (isElite) {
-              const vals = [120, 140, 180, 160];
+              const step = pick([10, 20, 25]);
+              const base = randInt(4, 10) * 20;
+              const vals = [
+                base + randInt(1, 3) * step,
+                base + randInt(2, 4) * step,
+                base + randInt(5, 7) * step,
+                base + randInt(3, 5) * step
+              ];
               const labels = [`一月`, `二月`, `三月`, `四月`];
-              const diff = vals[2] - vals[0];
+              const i1 = pick([0, 1]);
+              const i2 = 2;
+              const diff = Math.abs(vals[i2] - vals[i1]);
               return {
                 tag: `★ 進階判讀・省略記號陷阱`,
-                text: `下方是有「波浪省略記號」的長條圖。請問「三月」比「一月」多出幾顆魔法寶石？（不可看格子高度猜倍數喔！）`,
-                diagram: makeBarChartSvg(labels, vals, 20, true),
-                choices: buildChoices(diff, [20, 180, 40], ` 顆`),
+                text: `下方是有「波浪省略記號」的長條圖。請問「${labels[i2]}」比「${labels[i1]}」多出幾顆魔法寶石？（不可看格子高度猜倍數喔！）`,
+                diagram: makeBarChartSvg(labels, vals, step, true),
+                choices: buildChoices(diff, [step, vals[i2], diff + step], ` 顆`),
                 hint: `省略記號代表 0 到起始數字之間被折疊了！請直接讀取柱子頂端的數值來相減。`,
-                explain: `三月 180 顆 - 一月 120 顆 = ${diff} 顆。`
+                explain: `${labels[i2]} ${vals[i2]} 顆 - ${labels[i1]} ${vals[i1]} 顆 = ${diff} 顆。`
               };
             }
-            const vals = [20, 35, 50, 30];
+            const step = pick([5, 10]);
+            const vals = [
+              randInt(2, 6) * step,
+              randInt(3, 7) * step,
+              randInt(4, 8) * step,
+              randInt(2, 6) * step
+            ];
             const labels = [`火`, `水`, `草`, `雷`];
             const total = vals.reduce((s, v) => s + v, 0);
             return {
               tag: `長條圖總數判讀`,
               text: `觀察下方四種屬性魔石數量的長條圖，請問四種魔石「一共有幾顆」？`,
-              diagram: makeBarChartSvg(labels, vals, 10, false),
-              choices: buildChoices(total, [total - 10, 50, total + 15], ` 顆`),
+              diagram: makeBarChartSvg(labels, vals, step, false),
+              choices: buildChoices(total, [total - step, Math.max(...vals), total + step], ` 顆`),
               hint: `把圖上四根柱子頂端的數字全部加起來！`,
-              explain: `20 + 35 + 50 + 30 = ${total} 顆。`
+              explain: `${vals.join(` + `)} = ${total} 顆。`
             };
           }
         },
@@ -2047,20 +2062,32 @@
           label: `折線圖變化幅度`,
           build(isElite) {
             if (isElite) {
-              const p = [22, 25, 34, 31, 29];
+              const days = [`週一`, `週二`, `週三`, `週四`, `週五`];
+              const d0 = randInt(18, 25);
+              const bigJump = randInt(7, 11);
+              const bigIdx = pick([0, 1, 2]);
+              const deltas = [randInt(1, 3), randInt(-3, -1), randInt(1, 3), randInt(-3, -1)];
+              deltas[bigIdx] = bigJump * (Math.random() < 0.7 ? 1 : -1);
+              const p = [d0];
+              for (let i = 0; i < 4; i++) p.push(p[i] + deltas[i]);
+              const ansDiff = Math.abs(deltas[bigIdx]);
+              const ansLabel = `${days[bigIdx]}到${days[bigIdx + 1]}、${ansDiff}°C`;
+              const traps = [0, 1, 2, 3].filter(i => i !== bigIdx).slice(0, 2)
+                .map(i => `${days[i]}到${days[i + 1]}、${Math.abs(deltas[i])}°C`);
+              traps.push(`${days[0]}到${days[2]}、${Math.abs(p[2] - p[0])}°C`);
               return {
                 tag: `★ 進階判讀・折線變化幅度`,
                 text: `氣溫折線圖記錄連續五天：週一 ${p[0]}°C、週二 ${p[1]}°C、週三 ${p[2]}°C、週四 ${p[3]}°C、週五 ${p[4]}°C。請問哪兩天之間的氣溫「變化幅度最大」，相差幾度？`,
-                choices: buildChoices(`週二到週三、${p[2] - p[1]}°C`, [`週一到週二、3°C`, `週三到週四、3°C`, `週一到週三、12°C`], ``),
+                choices: buildChoices(ansLabel, traps, ``),
                 hint: `一天一天比較相鄰兩天的差距，看哪一段上升或下降最多！`,
-                explain: `週二 25°C 到週三 34°C 相差 ${p[2] - p[1]}°C，是相鄰兩天中變化最大的。`
+                explain: `${days[bigIdx]} ${p[bigIdx]}°C 到${days[bigIdx + 1]} ${p[bigIdx + 1]}°C 相差 ${ansDiff}°C，是相鄰兩天中變化最大的。`
               };
             }
-            const a = randInt(15, 25), b = a + randInt(6, 12), c = b - randInt(2, 4);
+            const a = randInt(15, 25), b = a + randInt(6, 14), c = b - randInt(2, 5);
             return {
               tag: `折線圖趨勢判讀`,
               text: `植物高度折線圖顯示：第 1 週 ${a} 公分、第 2 週 ${b} 公分、第 3 週 ${c} 公分。請問第 1 週到第 2 週長高了幾公分？`,
-              choices: buildChoices(b - a, [b, c - a, b - c], ` 公分`),
+              choices: buildChoices(b - a, [b, Math.abs(c - a), Math.abs(b - c)], ` 公分`),
               hint: `用第 2 週的高度減掉第 1 週的高度！`,
               explain: `${b} - ${a} = ${b - a} 公分。`
             };
@@ -2468,6 +2495,8 @@
         critMaxTime: maxTime,
         answered: false,
         currentQ: null,
+        recentSigs: [],
+        recentAns: [],
         earnedCoins: 0,
         earnedExp: 0
       };
@@ -2580,11 +2609,34 @@
       const chestSlot = document.getElementById(`chest-slot`);
       if (chestSlot) chestSlot.style.display = battle.chestActive ? `block` : `none`;
 
+      const buildUniqueQuestion = (stageId, targetGenKey) => {
+        let candidate = null;
+        for (let attempt = 0; attempt < 8; attempt++) {
+          candidate = generateQuestionForStage(stageId, null, targetGenKey);
+          const corrChoice = (candidate.choices || []).find(c => c.isCorrect);
+          const ansText = corrChoice ? String(corrChoice.text) : ``;
+          const nums = (candidate.text || ``).replace(/[^0-9.]/g, `|`);
+          const sig = `${candidate.genKey}|${ansText}|${nums}`;
+          const dupSig = battle.recentSigs.includes(sig);
+          const dupAns = ansText && battle.recentAns.includes(ansText);
+          if (!dupSig && !dupAns) {
+            battle.recentSigs.push(sig);
+            if (battle.recentSigs.length > 4) battle.recentSigs.shift();
+            if (ansText) {
+              battle.recentAns.push(ansText);
+              if (battle.recentAns.length > 4) battle.recentAns.shift();
+            }
+            return candidate;
+          }
+        }
+        return candidate;
+      };
+
       if (battle.isDojo) {
         const item = battle.dojoQueue[battle.qIndex];
-        battle.currentQ = generateQuestionForStage(item.stageId, null, item.genKey);
+        battle.currentQ = buildUniqueQuestion(item.stageId, item.genKey);
       } else {
-        battle.currentQ = generateQuestionForStage(battle.stageId);
+        battle.currentQ = buildUniqueQuestion(battle.stageId, null);
       }
 
       const q = battle.currentQ;

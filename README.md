@@ -1,14 +1,9 @@
-# 數學魔法師的奇幻冒險王國（v6・最終完整版）
+# 數學魔法師的奇幻冒險王國（v7・動態圖表＋防連莊去重版）
 
-## v6 已完整保留 v5 正確項目
-- 全 7 關魔王立繪（`assets/boss_1.png`～`boss_7.png`）與專屬背景（`assets/bg_1.jpg`～`bg_7.jpg`）。
-- 賽璐璐青藍神殿畫風與深色 HUD，已移除 `hue-rotate` 染色濾鏡。
-- 跨裝置 PWA（`viewport-fit=cover`、`manifest.json`、圖示）。
-
-## v6 補齊項目
-1. **神殿召喚獸被動加成**：實裝 `getSummonBonuses()`，並在商店與夥伴頁面、過關結算視窗顯示加成說明（每隻 +2 金幣上限 +10、會心 +1 秒上限 +5）。
-2. **本機存檔備援**：保留 `localStorage`（`math_wizard_kingdom_v3`）與 `notebookAppApi` 雙軌讀寫。
-3. **外部 JSON 題庫擴充**：新增 `questions.json` 範本與自動載入機制，未來可直接編輯 `questions.json` 擴充題目而不用改程式碼。
+## v7 更新重點（完整保留 v5/v6 所有正確項目）
+1. **第 7 關統計圖全面動態化**：長條圖（含省略記號）與折線圖（菁英變化幅度）改為每次隨機步距、基準值與起伏，不再固定 `[20, 35, 50, 30]` / `[120, 140, 180, 160]`。
+2. **答案與數值防連莊（滑動視窗去重）**：同一場戰鬥自動記錄最近 4 題的「題型＋答案＋數字指紋」，抽到重複時自動重抽（最多 8 次防呆上限，避免卡死）。
+3. **保留 v6 完整功能**：全 7 關魔王立繪與專屬背景、無 `hue-rotate` 染色、召喚獸被動加成、`localStorage` 存檔雙軌備援與外部 `questions.json` 擴充。
 
 ## 上傳方式
-解壓縮後，將所有檔案（`index.html`、`manifest.json`、`questions.json`、`README.md` 與 `assets/`）上傳到 `giku5269/math-game` 的 `main` 分支根目錄覆蓋並 Commit 即可。
+解壓縮後，將 `index.html`、`manifest.json`、`questions.json`、`README.md` 與 `assets/` 拖進 `giku5269/math-game` 的 `main` 分支根目錄覆蓋並 Commit 即可。
